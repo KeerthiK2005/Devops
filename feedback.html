@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width initial-scale=1.0">
+	<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+	<title>DevOps Feedback Form</title>
+	
+	<style>
+		body{
+			background-color: azure;		
+		}
+
+		.form-container{
+			margin: auto;
+			border-radius: 5px;
+			padding: 20px;
+			background-color: lightblue;
+			max-width: 700px;
+		}
+		
+	</style>
+
+	<script>
+		function validate(event){
+			var u1 = document.getElementById("username").value;
+			var ph = document.getElementById("phno").value;
+
+			var u1regex = /^[a-zA-Z0-9]{8-15}$/;
+			var phregex = /^[6-9][0-9]{9}$/;
+
+			if(!u1.test(u1regex)){
+			alert("Invalid username");
+			return false;
+			}
+			if(!ph.test(phregex)){
+			alert("Invalid phno.");
+			return false;
+			}
+
+			return true;
+			}
+	</script> 
+</head>
+	<div class="form-container">
+	<h2 class="text-center">DevOps Feedback Form</h2>
+	<form onsubmit="validate(event)">
+		<div class="form-group">
+		<label for="q1">How many weeks syllabus is covered?</label>
+		<input type="text" class="form-control" id=q1 required>
+		</div>		
+
+		<div class="form-group">
+		<label for="q2">Who is the concerned faculty?</label>
+		<input type="text" class="form-control" id=q2 required>
+		</div>	
+
+		<div class="form-group">
+		<label for="q3">What is your favourite topic in devops?</label>
+		<input type="text" class="form-control" id=q3 required>
+		</div>	
+
+		<div class="form-group">
+		<label for="q4">On a scale of 1-10 how satisfied are you?</label>
+		<input type="text" class="form-control" id=q4 required>
+		</div>	
+
+		<div class="form-group">
+		<label for="username">Username</label>
+		<input type="text" class="form-control" id=username required>
+		</div>	
+
+		<div class="form-group">
+		<label for="phno">Phone number</label>
+		<input type="text" class="form-control" id=phno required>
+		</div>	
+
+		<input type="submit" value="Submit">
+	</form>
+	</div>
+</html>
